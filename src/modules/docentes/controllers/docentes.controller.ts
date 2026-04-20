@@ -17,6 +17,15 @@ export class DocentesController {
     };
     return datos;
   }
+  @MessagePattern({ cmd: 'get_docente_by_id' })
+  async getOne(@Payload() id: number) {
+    const rows = await this.docenteServices.getOne(id);
+
+    return {
+      data: rows,
+      message: 'Docente encontrado correctamente',
+    };
+  }
 
   @MessagePattern({ cmd: 'create_docente' })
   async create(@Payload() docenteDto: CreateDocenteDto) {

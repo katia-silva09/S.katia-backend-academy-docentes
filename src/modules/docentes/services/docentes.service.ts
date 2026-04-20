@@ -20,6 +20,16 @@ export class DocentesService {
       .where('docente.id is not null');
     return await rows.getMany();
   }
+  async getOne(id: number) {
+    const row = await this.docenteRepo.findOne({ where: { id: id } });
+
+    if (!row) {
+      throw new RpcException(`No se encuentra el docente con id:#${id}`);
+    }
+
+    return row;
+  }
+
   async create(docenteDto: CreateDocenteDto) {
     try {
       const docente = this.docenteRepo.create(docenteDto);
