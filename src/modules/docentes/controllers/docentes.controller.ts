@@ -7,6 +7,16 @@ import { CreateDocenteDto } from '../dto/docentes.dto';
 export class DocentesController {
   constructor(private readonly docenteServices: DocentesService) {}
 
+  @MessagePattern({ cmd: 'getAll_docentes' })
+  async getAll() {
+    const rows = await this.docenteServices.getAll();
+    const datos = {
+      data: rows,
+      count: rows.length,
+    };
+    return datos;
+  }
+
   @MessagePattern({ cmd: 'create_docente' })
   async create(@Payload() docenteDto: CreateDocenteDto) {
     const docente = await this.docenteServices.create(docenteDto);

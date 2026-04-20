@@ -11,6 +11,13 @@ export class DocentesService {
     private readonly docenteRepo: Repository<Docente>,
     private readonly dataSource: DataSource,
   ) {}
+  async getAll() {
+    const rows = this.dataSource
+      .getRepository(Docente)
+      .createQueryBuilder('docente')
+      .where('docente.id is not null');
+    return await rows.getMany();
+  }
 
   async create(docenteDto: CreateDocenteDto) {
     try {
