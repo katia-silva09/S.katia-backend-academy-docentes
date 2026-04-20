@@ -1,4 +1,4 @@
-import { Controller } from '@nestjs/common';
+import { Controller, ParseIntPipe } from '@nestjs/common';
 import { DocentesService } from '../services/docentes.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { CreateDocenteDto } from '../dto/docentes.dto';
@@ -46,5 +46,10 @@ export class DocentesController {
       data: docente,
       message: 'Docente actualizado con éxito',
     };
+  }
+
+  @MessagePattern({ cmd: 'remove_docente' })
+  remove(@Payload(ParseIntPipe) id: number) {
+    return this.docenteServices.delete(id);
   }
 }

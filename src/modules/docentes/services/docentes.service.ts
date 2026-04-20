@@ -49,4 +49,14 @@ export class DocentesService {
 
     return this.docenteRepo.findOneBy({ id });
   }
+
+  async delete(id: number) {
+    const row = await this.getOne(id);
+
+    await this.docenteRepo.remove(row);
+
+    return {
+      message: `Docente con id ${id} eliminado correctamente`,
+    };
+  }
 }
