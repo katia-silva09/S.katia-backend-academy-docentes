@@ -2,6 +2,7 @@ import { Controller } from '@nestjs/common';
 import { DocentesService } from '../services/docentes.service';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { CreateDocenteDto } from '../dto/docentes.dto';
+import { UpdateDocenteDto } from '../dto/update-docente.dto';
 
 @Controller('docentes')
 export class DocentesController {
@@ -27,5 +28,14 @@ export class DocentesController {
     };
 
     return datos;
+  }
+  @MessagePattern({ cmd: 'update_docente' })
+  async update(@Payload() payload: { id: number; data: UpdateDocenteDto }) {
+    const docente = await this.docenteServices.update(payload.id, payload.data);
+
+    return {
+      data: docente,
+      message: 'Docente actualizado con éxito',
+    };
   }
 }

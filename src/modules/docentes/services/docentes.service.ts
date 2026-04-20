@@ -3,6 +3,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Docente } from '../entities/docentes.entity';
 import { DataSource, Repository } from 'typeorm';
 import { CreateDocenteDto } from '../dto/docentes.dto';
+import { UpdateDocenteDto } from '../dto/update-docente.dto';
+import { RpcException } from '@nestjs/microservices';
 
 @Injectable()
 export class DocentesService {
@@ -18,7 +20,6 @@ export class DocentesService {
       .where('docente.id is not null');
     return await rows.getMany();
   }
-
   async create(docenteDto: CreateDocenteDto) {
     try {
       const docente = this.docenteRepo.create(docenteDto);
@@ -27,5 +28,15 @@ export class DocentesService {
     } catch (error) {
       console.log(error);
     }
+  }
+
+  async update(id: number, data: UpdateDocenteDto) {
+    const result = await this.docenteRepo.update(id, data);
+
+    if (!result.affected) {
+      throw new RpcException('Docente no encontrado');
+    }
+
+    return this.docenteRepo.findOneBy({ id });
   }
 }
