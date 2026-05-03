@@ -1,9 +1,6 @@
 import { IsEmail, IsOptional, IsString, IsInt, Length } from 'class-validator';
 
 export class UpdateDocenteDto {
-  @IsInt()
-  id: number;
-
   @IsString()
   @Length(2, 60)
   @IsOptional()
